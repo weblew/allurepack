@@ -1,16 +1,18 @@
 {%- comment -%} The Allurepack difference — homepage benefits with icons {%- endcomment -%}
 {%- assign sid = section.id -%}
+{%- comment -%} Load the Arapey title font here so the heading matches the homepage even if the theme does not load it. {%- endcomment -%}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arapey:ital@0;1&display=swap">
 <style>
   #ac-{{ sid }} { background: {{ section.settings.bg }}; padding: {{ section.settings.pad }}px 20px; font-family: Strawford, "Helvetica Neue", Arial, sans-serif; }
   #ac-{{ sid }} * { box-sizing: border-box; }
   #ac-{{ sid }} .ac-head { max-width: 672px; margin: 0 auto 40px; text-align: center; }
   #ac-{{ sid }} .ac-eyebrow { display: flex; flex-direction: column; align-items: center; gap: 12px; font-size: 14px; font-weight: 400; line-height: 17px; letter-spacing: .16em; text-transform: uppercase; color: #c7a049; margin: 0 0 8px; }
   #ac-{{ sid }} .ac-eyebrow svg { display: block; }
-  #ac-{{ sid }} .ac-title { font-family: Arapey, Georgia, "Times New Roman", serif; font-style: italic; font-weight: 400; font-size: {{ section.settings.title_size }}px; line-height: 1.15; color: #2f2923; margin: 0 0 12px; }
+  #ac-{{ sid }} .ac-title { font-family: Arapey, Georgia, "Times New Roman", serif; font-style: italic; font-weight: 400; font-size: {{ section.settings.title_size }}px; line-height: 1.09; color: #2f2923; margin: 0 0 12px; text-transform: none; letter-spacing: normal; }
   #ac-{{ sid }} .ac-intro { color: #2f2923; margin: 0; font-size: 18px; line-height: 27px; }
   #ac-{{ sid }} .ac-benefits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 32px; max-width: 1152px; margin: 0 auto; }
   #ac-{{ sid }} .ac-benefit { display: flex; flex-direction: column; align-items: center; padding: 0 8px; text-align: center; }
-  #ac-{{ sid }} .ac-benefit-icon { display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; margin-bottom: 20px; border-radius: 50%; background: #faf8f6; color: #c7a049; }
+  #ac-{{ sid }} .ac-benefit-icon { display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; margin-bottom: 20px; border-radius: 50%; background: {{ section.settings.icon_bg }}; color: #c7a049; }
   #ac-{{ sid }} .ac-benefit-icon svg { display: block; width: 32px; height: 32px; }
   #ac-{{ sid }} .ac-benefit-text { max-width: 224px; margin: 0; color: #2f2923; font-size: 16px; font-weight: 500; line-height: 24px; }
   #ac-{{ sid }} .ac-benefit-detail { max-width: 224px; margin: 6px 0 0; color: #2f2923; opacity: .7; font-size: 14px; font-weight: 400; line-height: 20px; }
@@ -18,7 +20,7 @@
   #ac-{{ sid }} .ac-btn { display: inline-flex; align-items: center; justify-content: center; padding: 18px 38px; border: 1px solid #c7a049; background: #fff; color: #c7a049; font-size: 14px; font-weight: 500; letter-spacing: 2.24px; text-transform: uppercase; text-decoration: none; border-radius: 0; transition: background .2s, color .2s; }
   #ac-{{ sid }} .ac-btn:hover, #ac-{{ sid }} .ac-btn:focus { background: #c7a049; color: #fff; }
   @media (max-width: 600px) {
-    #ac-{{ sid }} .ac-title { font-size: 28px; }
+    #ac-{{ sid }} .ac-title { font-size: 40px; }
     #ac-{{ sid }} .ac-intro { font-size: 16px; line-height: 24px; }
     #ac-{{ sid }} .ac-benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 16px; }
     #ac-{{ sid }} .ac-benefit { padding: 0; }
@@ -48,6 +50,16 @@
   <div class="ac-benefits" role="list" aria-label="Allurepack benefits">
     {%- for block in section.blocks -%}
       <div class="ac-benefit" role="listitem" {{ block.shopify_attributes }}>
+        {%- comment -%}
+          Keep phrases that must not split across lines together. A line break is
+          allowed right after an en dash, so number ranges like 5–7 get a word joiner
+          (U+2060) on both sides of the dash, and "business days" gets a no-break
+          space (U+00A0) so "days" can never be left alone on a line.
+        {%- endcomment -%}
+        {%- assign us_text = block.settings.us | replace: 'business days', 'business days' -%}
+        {%- assign us_text = us_text | replace: '–', '⁠–⁠' -%}
+        {%- assign detail_text = block.settings.detail | replace: 'business days', 'business days' -%}
+        {%- assign detail_text = detail_text | replace: '–', '⁠–⁠' -%}
         <div class="ac-benefit-icon" aria-hidden="true">
           {%- assign benefit_icon = block.settings.icon | default: 'auto' -%}
           {%- if benefit_icon == 'auto' -%}
@@ -75,8 +87,8 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
           {%- endcase -%}
         </div>
-        <p class="ac-benefit-text">{{ block.settings.us }}</p>
-        {%- if block.settings.detail != blank -%}<p class="ac-benefit-detail">{{ block.settings.detail }}</p>{%- endif -%}
+        <p class="ac-benefit-text">{{ us_text }}</p>
+        {%- if block.settings.detail != blank -%}<p class="ac-benefit-detail">{{ detail_text }}</p>{%- endif -%}
       </div>
     {%- endfor -%}
   </div>
@@ -99,8 +111,9 @@
     { "type": "textarea", "id": "intro", "label": "Intro text", "default": "No surprise fees, no big minimums, and fast shipping." },
     { "type": "text", "id": "btn_label", "label": "Button text", "default": "Explore Packaging" },
     { "type": "url", "id": "btn_link", "label": "Button link" },
-    { "type": "color", "id": "bg", "label": "Background", "default": "#ffffff" },
-    { "type": "range", "id": "title_size", "label": "Title size", "min": 20, "max": 88, "step": 2, "unit": "px", "default": 40 },
+    { "type": "color", "id": "bg", "label": "Background", "default": "#ebe8e4" },
+    { "type": "color", "id": "icon_bg", "label": "Icon circle background", "default": "#ffffff" },
+    { "type": "range", "id": "title_size", "label": "Title size", "min": 20, "max": 88, "step": 2, "unit": "px", "default": 88 },
     { "type": "range", "id": "pad", "label": "Top/bottom spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 }
   ],
   "blocks": [

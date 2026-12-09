@@ -5121,6 +5121,7 @@
           "row_xpfqLB",
           "row_LacgC6"
         ],
+        "disabled": true,
         "name": "Allurepack benefits",
         "settings": {
           "eyebrow": "Why Allurepack",

@@ -5060,6 +5060,79 @@
           "padding_top_mobile": 0,
           "padding_bottom_mobile": 80
         }
+      },
+      "allure_comparison_home_DDYzD6": {
+        "type": "allure-comparison-home",
+        "blocks": {
+          "row_zDF7xc": {
+            "type": "row",
+            "settings": {
+              "us": "No extra import charges",
+              "detail": "",
+              "icon": "shield"
+            }
+          },
+          "row_zyVM4m": {
+            "type": "row",
+            "settings": {
+              "us": "No minimum order amount",
+              "detail": "",
+              "icon": "cart"
+            }
+          },
+          "row_4tNpJf": {
+            "type": "row",
+            "settings": {
+              "us": "Low printing minimums of 12 or 50 units",
+              "detail": "",
+              "icon": "stamp"
+            }
+          },
+          "row_EmtAWM": {
+            "type": "row",
+            "settings": {
+              "us": "Same day shipping on non-printed orders",
+              "detail": "",
+              "icon": "truck"
+            }
+          },
+          "row_rLjHGd": {
+            "type": "row",
+            "settings": {
+              "us": "Printing turnaround time of 5–7 business days",
+              "detail": "Peak holiday season: 10–12 business days",
+              "icon": "calendar-clock"
+            }
+          },
+          "row_MJGBLD": {
+            "type": "row",
+            "settings": {
+              "us": "Receive a dedicated rep assigned to your business",
+              "detail": "",
+              "icon": "headset"
+            }
+          }
+        },
+        "block_order": [
+          "row_zDF7xc",
+          "row_zyVM4m",
+          "row_4tNpJf",
+          "row_EmtAWM",
+          "row_rLjHGd",
+          "row_MJGBLD"
+        ],
+        "name": "Allurepack benefits",
+        "settings": {
+          "eyebrow": "Why Allurepack",
+          "show_icon": true,
+          "title": "The Allurepack difference",
+          "intro": "No surprise fees, no big minimums, and fast shipping.",
+          "btn_label": "Explore Packaging",
+          "btn_link": "",
+          "bg": "#EBE8E4",
+          "title_size": 88,
+          "pad": 64
+        }
       }
     },
     "content_for_index": [
@@ -5073,6 +5146,7 @@
       "da5a9173-e922-4b65-bf97-270b4da4d646",
       "e4b97abd-e710-4007-98d0-47bddd84c9d2",
       "1c0c8079-95c7-41e1-8ab9-dffdf52bcbda",
+      "allure_comparison_home_DDYzD6",
       "1534960911631"
     ],
     "blocks": {

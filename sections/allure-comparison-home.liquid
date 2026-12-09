@@ -1,0 +1,132 @@
+{%- comment -%} The Allurepack difference — homepage benefits with icons {%- endcomment -%}
+{%- assign sid = section.id -%}
+<style>
+  #ac-{{ sid }} { background: {{ section.settings.bg }}; padding: {{ section.settings.pad }}px 20px; font-family: Strawford, "Helvetica Neue", Arial, sans-serif; }
+  #ac-{{ sid }} * { box-sizing: border-box; }
+  #ac-{{ sid }} .ac-head { max-width: 672px; margin: 0 auto 40px; text-align: center; }
+  #ac-{{ sid }} .ac-eyebrow { display: flex; flex-direction: column; align-items: center; gap: 12px; font-size: 14px; font-weight: 400; line-height: 17px; letter-spacing: .16em; text-transform: uppercase; color: #c7a049; margin: 0 0 8px; }
+  #ac-{{ sid }} .ac-eyebrow svg { display: block; }
+  #ac-{{ sid }} .ac-title { font-family: Arapey, Georgia, "Times New Roman", serif; font-style: italic; font-weight: 400; font-size: {{ section.settings.title_size }}px; line-height: 1.15; color: #2f2923; margin: 0 0 12px; }
+  #ac-{{ sid }} .ac-intro { color: #2f2923; margin: 0; font-size: 18px; line-height: 27px; }
+  #ac-{{ sid }} .ac-benefits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 32px; max-width: 1152px; margin: 0 auto; }
+  #ac-{{ sid }} .ac-benefit { display: flex; flex-direction: column; align-items: center; padding: 0 8px; text-align: center; }
+  #ac-{{ sid }} .ac-benefit-icon { display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; margin-bottom: 20px; border-radius: 50%; background: #faf8f6; color: #c7a049; }
+  #ac-{{ sid }} .ac-benefit-icon svg { display: block; width: 32px; height: 32px; }
+  #ac-{{ sid }} .ac-benefit-text { max-width: 224px; margin: 0; color: #2f2923; font-size: 16px; font-weight: 500; line-height: 24px; }
+  #ac-{{ sid }} .ac-benefit-detail { max-width: 224px; margin: 6px 0 0; color: #2f2923; opacity: .7; font-size: 14px; font-weight: 400; line-height: 20px; }
+  #ac-{{ sid }} .ac-cta { margin-top: 40px; text-align: center; }
+  #ac-{{ sid }} .ac-btn { display: inline-flex; align-items: center; justify-content: center; padding: 18px 38px; border: 1px solid #c7a049; background: #fff; color: #c7a049; font-size: 14px; font-weight: 500; letter-spacing: 2.24px; text-transform: uppercase; text-decoration: none; border-radius: 0; transition: background .2s, color .2s; }
+  #ac-{{ sid }} .ac-btn:hover, #ac-{{ sid }} .ac-btn:focus { background: #c7a049; color: #fff; }
+  @media (max-width: 600px) {
+    #ac-{{ sid }} .ac-title { font-size: 28px; }
+    #ac-{{ sid }} .ac-intro { font-size: 16px; line-height: 24px; }
+    #ac-{{ sid }} .ac-benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 16px; }
+    #ac-{{ sid }} .ac-benefit { padding: 0; }
+    #ac-{{ sid }} .ac-btn { padding: 14px 26px; }
+  }
+</style>
+
+<section id="ac-{{ sid }}" aria-labelledby="ac-title-{{ sid }}">
+  <div class="ac-head">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="ac-eyebrow">
+        {%- if section.settings.show_icon -%}
+          <svg width="16" height="20" viewBox="0 0 16 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <path d="M3.42254 4.53809H0C0.614301 4.88912 1.8429 5.80179 1.8429 6.64426V19.5446H10.7344V17.9649H3.42254V4.53809Z" fill="#C7A049"/>
+            <path d="M12.5775 4.53809H16C15.3857 4.88912 14.1571 5.80179 14.1571 6.64426V19.5446H9.15493V17.965H12.5775V4.53809Z" fill="#C7A049"/>
+            <path d="M5.44889 1.11568C4.92235 0.852412 3.68978 1.00726 3.86926 1.90554C4.13257 2.9586 4.92239 3.22189 7.23914 3.22189C6.76525 2.16858 5.97543 1.37896 5.44889 1.11568Z" fill="#C7A049" stroke="#C7A049" stroke-width="0.5"/>
+            <path d="M10.8126 1.11568C11.3391 0.852412 12.5717 1.00726 12.3922 1.90554C12.1289 2.9586 11.3391 3.22189 9.02234 3.22189C9.49622 2.16858 10.286 1.37896 10.8126 1.11568Z" fill="#C7A049" stroke="#C7A049" stroke-width="0.5"/>
+          </svg>
+        {%- endif -%}
+        <span>{{ section.settings.eyebrow }}</span>
+      </p>
+    {%- endif -%}
+    {%- if section.settings.title != blank -%}<h2 id="ac-title-{{ sid }}" class="ac-title">{{ section.settings.title }}</h2>{%- endif -%}
+    {%- if section.settings.intro != blank -%}<p class="ac-intro">{{ section.settings.intro }}</p>{%- endif -%}
+  </div>
+
+  <div class="ac-benefits" role="list" aria-label="Allurepack benefits">
+    {%- for block in section.blocks -%}
+      <div class="ac-benefit" role="listitem" {{ block.shopify_attributes }}>
+        <div class="ac-benefit-icon" aria-hidden="true">
+          {%- assign benefit_icon = block.settings.icon | default: 'auto' -%}
+          {%- if benefit_icon == 'auto' -%}
+            {%- case forloop.index -%}
+              {%- when 1 -%}{%- assign benefit_icon = 'shield' -%}
+              {%- when 2 -%}{%- assign benefit_icon = 'cart' -%}
+              {%- when 3 -%}{%- assign benefit_icon = 'stamp' -%}
+              {%- when 4 -%}{%- assign benefit_icon = 'truck' -%}
+              {%- when 5 -%}{%- assign benefit_icon = 'calendar-clock' -%}
+              {%- when 6 -%}{%- assign benefit_icon = 'headset' -%}
+            {%- endcase -%}
+          {%- endif -%}
+          {%- case benefit_icon -%}
+            {%- when 'cart', 'bag' -%}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+            {%- when 'stamp', 'printer' -%}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21V13.5H15V21Z"/><path d="M15 21V13.5L19 10.9V18.4Z"/><path d="M3 13.5L7 10.9H19L15 13.5Z"/><path d="M7 10.9L9.4 1.2H21.4L19 10.9Z"/><path d="M14.77 3.25L15.22 5.1L17.19 5.39L15.36 6.83L15.2 8.86L13.62 7.9L11.56 8.86L12.41 6.83L11.29 5.39L13.4 5.1Z" fill="currentColor" stroke="none"/></svg>
+            {%- when 'truck' -%}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a1 1 0 0 0-1-1H2a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h2"/><path d="M15 18h-5"/><path d="M14 9h4l4 4v4a1 1 0 0 1-1 1h-2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+            {%- when 'calendar-clock' -%}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 14v2.2l1.6 1"/><path d="M16 2v4"/><path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M3 10h5"/><path d="M8 2v4"/><circle cx="16" cy="16" r="6"/></svg>
+            {%- when 'headset' -%}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></svg>
+            {%- else -%}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+          {%- endcase -%}
+        </div>
+        <p class="ac-benefit-text">{{ block.settings.us }}</p>
+        {%- if block.settings.detail != blank -%}<p class="ac-benefit-detail">{{ block.settings.detail }}</p>{%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+
+  {%- if section.settings.btn_label != blank -%}
+    <div class="ac-cta"><a class="ac-btn" href="{{ section.settings.btn_link | default: '/pages/jewelry-packaging' }}">{{ section.settings.btn_label }}</a></div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Allurepack benefits",
+  "tag": "div",
+  "class": "allure-benefits-section",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "Why Allurepack" },
+    { "type": "checkbox", "id": "show_icon", "label": "Show icon above small heading", "default": true },
+    { "type": "text", "id": "title", "label": "Title", "default": "The Allurepack difference" },
+    { "type": "textarea", "id": "intro", "label": "Intro text", "default": "No surprise fees, no big minimums, and fast shipping." },
+    { "type": "text", "id": "btn_label", "label": "Button text", "default": "Explore Packaging" },
+    { "type": "url", "id": "btn_link", "label": "Button link" },
+    { "type": "color", "id": "bg", "label": "Background", "default": "#ffffff" },
+    { "type": "range", "id": "title_size", "label": "Title size", "min": 20, "max": 88, "step": 2, "unit": "px", "default": 40 },
+    { "type": "range", "id": "pad", "label": "Top/bottom spacing", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 64 }
+  ],
+  "blocks": [
+    { "type": "row", "name": "Benefit", "settings": [
+      { "type": "text", "id": "us", "label": "Benefit text", "default": "Allurepack benefit" },
+      { "type": "text", "id": "detail", "label": "Extra detail (optional)" },
+      { "type": "select", "id": "icon", "label": "Icon", "default": "auto", "options": [
+        { "value": "auto", "label": "Match benefit position" },
+        { "value": "shield", "label": "Shield and check" },
+        { "value": "cart", "label": "Shopping cart" },
+        { "value": "stamp", "label": "Box with printed lid" },
+        { "value": "truck", "label": "Delivery truck" },
+        { "value": "calendar-clock", "label": "Calendar and clock" },
+        { "value": "headset", "label": "Headset" }
+      ] }
+    ] }
+  ],
+  "presets": [
+    { "name": "Allurepack benefits", "blocks": [
+      { "type": "row", "settings": { "us": "No extra import charges", "icon": "shield" } },
+      { "type": "row", "settings": { "us": "No minimum order amount", "icon": "cart" } },
+      { "type": "row", "settings": { "us": "Low printing minimums of 12 or 50 units", "icon": "stamp" } },
+      { "type": "row", "settings": { "us": "Same day shipping on non-printed orders", "icon": "truck" } },
+      { "type": "row", "settings": { "us": "Printing turnaround time of 5–7 business days", "detail": "Peak holiday season: 10–12 business days", "icon": "calendar-clock" } },
+      { "type": "row", "settings": { "us": "Receive a dedicated rep assigned to your business", "icon": "headset" } }
+    ] }
+  ]
+}
+{% endschema %}
